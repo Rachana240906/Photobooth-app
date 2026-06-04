@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Say Cheese! — The Modern Creative Photo Studio Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09030a;
+            --purple-main: #4a154b;
+            --accent-pink: #ff2f92;
+            --accent-glow: #00f0ff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-muted: #a39f9f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(74, 21, 75, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 47, 146, 0.15) 0%, transparent 50%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+            letter-spacing: -0.02em;
+        }
+
+        /* Header Navigation Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(9, 3, 10, 0.7);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand span {
+            color: var(--accent-pink);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-cta {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            color: #fff !important;
+            transition: all 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: #fff;
+            color: var(--bg-dark) !important;
+        }
+
+        /* Hero Layout Section */
+        .hero {
+            padding: 180px 20px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            background: linear-gradient(90deg, rgba(255,47,146,0.2), rgba(0,240,255,0.2));
+            border: 1px solid rgba(255,47,146,0.3);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #ffb6d7;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+        }
+
+        h1 em {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent-pink);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--accent-pink);
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(255, 47, 146, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 50px rgba(255, 47, 146, 0.5);
+            background: #ff4fa3;
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Mockup Interactive Simulation Component */
+        .mockup-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 24px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.01));
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+            border: 1px solid var(--glass-border);
+        }
+
+        .inner-mockup {
+            background: #120714;
+            border-radius: 16px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            height: 520px;
+            text-align: left;
+        }
+
+        .mockup-side {
+            background: rgba(0, 0, 0, 0.3);
+            border-right: 1px solid var(--glass-border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mockup-main {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1f0b24, #0f0412);
+            position: relative;
+        }
+
+        .mockup-strip {
+            width: 220px;
+            background: white;
+            padding: 14px 14px 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            transform: rotate(-2deg);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.5s var(--cb-spring);
+        }
+
+        .mockup-strip:hover {
+            transform: rotate(0deg) scale(1.04);
+        }
+
+        .mockup-photo {
+            width: 100%;
+            height: 130px;
+            background: #eee;
+            border-radius: 4px;
+            object-fit: cover;
+            filter: grayscale(0.3) sepia(0.2) contrast(1.1);
+        }
+
+        .mockup-label {
+            height: 12px;
+            background: rgba(0,0,0,0.1);
+            width: 60%;
+            margin: 15px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Feature Cards Grid Section */
+        .features {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 47, 146, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 47, 146, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 47, 146, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Social Proof and Metric Layers */
+        .social-proof {
+            padding: 80px 20px;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.01);
+            text-align: center;
+        }
+
+        .metrics-grid {
+            display: flex;
+            justify-content: space-around;
+            max-width: 900px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .metric-item h4 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-item p {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* FAQ Section Stack */
+        .faq {
+            padding: 100px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-answer {
+            padding: 0 24px 24px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* Footer Element Frame System */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 60px 20px;
+            background: #050206;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .inner-mockup { grid-template-columns: 1fr; height: auto; }
+            .mockup-side { display: none; }
+            .mockup-main { padding: 40px 20px; }
+            .footer-grid { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">📸 Say <span>Cheese!</span></a>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#faq">FAQ</a>
+                <a href="studio.html" class="nav-cta">Launch Studio</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="badge">Next-Gen Real-Time Photo Suite</div>
+            <h1>Turn simple snapshots into <br><em>instant nostalgia</em>.</h1>
+            <p class="hero-subtitle">Experience the aesthetic charm of traditional hardware photo booths right inside your high-performance browser. Real-time camera effects, multi-shot grids, and client-side vector decoration styling pipelines.</p>
+            
+            <div class="cta-group">
+                <a href="studio.html" class="btn btn-primary">Open Free Studio Engine →</a>
+                <a href="#features" class="btn btn-secondary">Explore Advanced Tooling</a>
+            </div>
+
+            <div class="mockup-container">
+                <div class="inner-mockup">
+                    <div class="mockup-side">
+                        <div style="height:32px; background:rgba(255,255,255,0.05); border-radius:6px; width:100%;"></div>
+                        <div style="height:120px; background:rgba(255,255,255,0.02); border-radius:8px; border:1px dashed rgba(255,255,255,0.1);"></div>
+                        <div style="height:40px; background:var(--accent-pink); border-radius:8px; margin-top:auto;"></div>
+                    </div>
+                    <div class="mockup-main">
+                        <div class="mockup-strip">
+                            <img class="mockup-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" alt="Sample 1">
+                            <img class="mockup-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Sample 2">
+                            <img class="mockup-photo" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300" alt="Sample 3">
+                            <div class="mockup-label"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="social-proof">
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <h4>2.4M+</h4>
+                    <p>Photos Compiled</p>
+                </div>
+                <div class="metric-item">
+                    <h4>60ms</h4>
+                    <p>Render Latency</p>
+                </div>
+                <div class="metric-item">
+                    <h4>Zero</h4>
+                    <p>Server Uploads</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="section-header">
+                <h2>Engineered with absolute precision.</h2>
+                <p style="color: var(--text-muted)">Everything you need to create, style, and download crisp, high-resolution photo configurations natively in your web browser.</p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon-box">📷</div>
+                    <h3>Device Capture Hub</h3>
+                    <p>Hardware accelerated, multi-stream media integration infrastructure framework supporting immediate front/rear camera configuration swaps instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🎨</div>
+                    <h3>AI WebGL Shader Tones</h3>
+                    <p>Apply striking professional grading tables inside your production suite. Immediate canvas layer interpolation logic with instant rendering.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🧱</div>
+                    <h3>Dynamic Grid Arrays</h3>
+                    <p>Pick classic strip configurations, 4-shot grids, or cinema layouts instantly without losing active image source data tracking buffers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🧸</div>
+                    <h3>Vector Layer Overlays</h3>
+                    <p>Full support for pointer input interactive stickers and typography nodes with multi-touch structural scale and coordinate tracking matrices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">⚡</div>
+                    <h3>High-Fidelity Local Exports</h3>
+                    <p>Select structured raw file exports in PNG or high-density JPEG formats directly processed inside your client runtime boundary layer context.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🔒</div>
+                    <h3>Absolute Privacy Focus</h3>
+                    <p>No backend telemetry processing architectures. 100% of camera framing buffers are compiled locally inside sandboxed memory spaces.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Are my images processed or stored on a server? <span class="arrow">▼</span></div>
+                <div class="faq-answer">No. Say Cheese! works entirely client-side. Your camera stream frames, uploaded files, and compiled photo compositions never leave your machine. They are handled purely within your local browser memory space.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How do the multi-touch canvas layers work? <span class="arrow">▼</span></div>
+                <div class="faq-answer">The studio uses an explicit, linear render stack built over HTML5 context layers. This enables smooth dragging, resizing via the scroll wheel, and rotational adjustments natively across desktop and touch displays.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I switch layout setups midway through editing? <span class="arrow">▼</span></div>
+                <div class="faq-answer">Yes! The single-page architecture keeps your asset states intact, allowing you to cycle through various layout designs instantly without losing your captured shots.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>© 2026 Say Cheese! Inc. Natively client-side browser architectures.</div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Technical Documentation</a>
+                <a href="#">Open-Source Repository</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive Accordion Controller Script Logic Setup
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const answer = q.nextElementSibling;
+                const isOpen = answer.style.display === 'block';
+                document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+                answer.style.display = isOpen ? 'none' : 'block';
+            });
+        });
+    </script>
+</body>
+</html>
