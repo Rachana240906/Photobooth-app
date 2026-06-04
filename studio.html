@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Workspace — Say Cheese!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-darker: #0c040e;
+            --sidebar-bg: #140919;
+            --accent-pink: #ff2f92;
+            --accent-glow: #00f0ff;
+            --glass-card: rgba(255, 255, 255, 0.02);
+            --border-line: rgba(255, 255, 255, 0.08);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-darker);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            overflow: hidden;
+        }
+
+        /* Sidebar Control Center Layout System styles */
+        .sidebar {
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-line);
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .studio-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            color: #fff;
+            text-align: center;
+            border-bottom: 1px solid var(--border-line);
+            padding-bottom: 20px;
+        }
+
+        .studio-title span { color: var(--accent-pink); }
+
+        .control-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #b5aeb7;
+        }
+
+        /* Tool Switch Selection Card Row Styles */
+        .grid-select, .filter-select {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .option-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius-md);
+            padding: 12px 6px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover {
+            border-color: rgba(255, 47, 146, 0.4);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .option-card.active {
+            border-color: var(--accent-pink);
+            background: rgba(255, 47, 146, 0.15);
+            font-weight: 600;
+            box-shadow: 0 0 12px rgba(255, 47, 146, 0.2);
+        }
+
+        /* Unified Asset Canvas Workspace Area Layout viewport rules */
+        .workspace {
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1b0a1f 0%, #0c040e 100%);
+            position: relative;
+            height: 100vh;
+        }
+
+        .canvas-container-box {
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+            border-radius: var(--radius-lg);
+            background: #ffffff;
+            line-height: 0;
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: var(--radius-lg);
+            cursor: grab;
+        }
+
+        canvas:active { cursor: grabbing; }
+
+        /* Hardware Framing Feed Video Floating element panel system styles */
+        .camera-overlay-pane {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 280px;
+            height: 210px;
+            background: #000;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 2px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); /* Native natural horizontal mirror mapping rule */
+        }
+
+        /* Countdown display utility text layout definitions */
+        .timer-countdown-flyout {
+            position: absolute;
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-shadow: 0 0 30px rgba(255,47,146,0.6);
+            z-index: 500;
+            pointer-events: none;
+            display: none;
+            font-family: monospace;
+        }
+
+        /* Input control structures style fields definitions */
+        .text-field-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border-line);
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .text-field-input:focus {
+            border-color: var(--accent-pink);
+        }
+
+        .slider-control-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent-pink);
+            height: 4px;
+            background: var(--border-line);
+            border-radius: 2px;
+        }
+
+        .sticker-tray-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            max-height: 130px;
+            overflow-y: auto;
+            border: 1px solid var(--border-line);
+        }
+
+        .sticker-tray-grid span {
+            font-size: 1.6rem;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.15s;
+        }
+
+        .sticker-tray-grid span:hover {
+            transform: scale(1.25);
+        }
+
+        /* Action button configuration layouts rules */
+        .btn-stack-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-action-primary {
+            background: var(--accent-pink);
+            color: #fff;
+        }
+
+        .btn-action-primary:hover:not(:disabled) {
+            background: #ff4ea4;
+            transform: translateY(-1px);
+        }
+
+        .btn-action-secondary {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border-line);
+            color: #fff;
+        }
+
+        .btn-action-secondary:hover:not(:disabled) {
+            background: rgba(255,255,255,0.1);
+        }
+
+        button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed !important;
+        }
+
+        .thumbnail-strip-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 0;
+            min-height: 70px;
+        }
+
+        .thumb-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 6px;
+            border: 2px solid var(--border-line);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .thumb-box .del-node {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ff2f2f;
+            color: #fff;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        @media(max-width: 900px) {
+            body { grid-template-columns: 1fr; overflow-y: auto; }
+            .sidebar { height: auto; }
+            .workspace { height: auto; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="studio-title">Creative <span>Studio</span></h2>
+
+        <div class="control-section">
+            <span class="section-label">1. Select Frame Layout Grid</span>
+            <div class="grid-select">
+                <div class="option-card active" data-layout="2" data-mode="vertical-pair">Pair (2)</div>
+                <div class="option-card" data-layout="3" data-mode="strip-trio">Strip (3)</div>
+                <div class="option-card" data-layout="4" data-mode="classic-quad">Quad (4)</div>
+                <div class="option-card" data-layout="5" data-mode="cinema-mix">Cinema (5)</div>
+                <div class="option-card" data-layout="6" data-mode="studio-six">Studio (6)</div>
+            </div>
+        </div>
+
+        <div class="control-section">
+            <span class="section-label">2. Capture & Upload Assets</span>
+            <div class="btn-stack-row">
+                <button class="btn-action btn-action-primary" id="snapTriggerBtn">📸 Trigger Timer Snap</button>
+            </div>
+            <div style="margin-top: 8px;">
+                <input type="file" id="mediaUploadNode" accept="image/png, image/jpeg" multiple style="display:none">
+                <button class="btn-action btn-action-secondary" style="width:100%" onclick="document.getElementById('mediaUploadNode').click()">🖼 Upload Local Files</button>
+            </div>
+            <div class="thumbnail-strip-row" id="thumbsQueueWrapper"></div>
+        </div>
+
+        <div class="control-section">
+            <span class="section-label">3. Photographic Filter Effects</span>
+            <div class="filter-select">
+                <div class="option-card active" data-filter="original">Original</div>
+                <div class="option-card" data-filter="bw">B&W Lab</div>
+                <div class="option-card" data-filter="vintage">Vintage</div>
+                <div class="option-card" data-filter="warm">Warmth</div>
+                <div class="option-card" data-filter="cool">Cool ice</div>
+                <div class="option-card" data-filter="dramatic">Drama</div>
+            </div>
+            <div class="slider-control-group" style="margin-top: 8px;">
+                <span>Intensity</span>
+                <input type="range" id="filterIntensitySlider" min="0" max="100" value="100">
+            </div>
+        </div>
+
+        <div class="control-section">
+            <span class="section-label">4. Layer Overlay Customizer</span>
+            <div class="sticker-tray-grid" id="vectorTrayAssetNode">
+                <span>😀</span><span>😎</span><span>😋</span><span>😂</span><span>🥰</span><span>😉</span>
+                <span>👻</span><span>👑</span><span>✨</span><span>🎉</span><span>❤️</span><span>🔥</span>
+                <span>🎈</span><span>🎀</span><span>🌟</span><span>🍀</span><span>🐱</span><span>🐶</span>
+                <span>🧸</span><span>📸</span><span>💎</span><span>🌸</span><span>🌈</span><span>⚡</span>
+            </div>
+            <div class="btn-stack-row" style="margin-top: 8px;">
+                <button class="btn-action btn-action-secondary" id="rotateElementBtn">🔄 Rotate Asset</button>
+                <button class="btn-action btn-action-secondary" id="deleteElementBtn" style="color:#ff4f4f">🗑 Clear</button>
+            </div>
+        </div>
+
+        <div class="control-section">
+            <span class="section-label">5. Polaroid Lower Footer Caption</span>
+            <input type="text" id="canvasTextCaptionField" class="text-field-input" placeholder="Type caption style string...">
+        </div>
+
+        <div class="control-section" style="border-top:1px solid var(--border-line); padding-top:20px; margin-top:auto;">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <select id="exportFormatNode" class="text-field-input" style="flex:1; padding:8px;">
+                    <option value="image/png">PNG Format</option>
+                    <option value="image/jpeg">JPEG Format</option>
+                </select>
+                <button class="btn-action btn-action-primary" id="downloadExportNode">Save Photo</button>
+            </div>
+            <a href="homepage.html" class="btn-action btn-action-secondary" style="display:block; text-align:center;">Return Home</a>
+        </div>
+    </aside>
+
+    <main class="workspace">
+        <div class="timer-countdown-flyout" id="timerCountLabel">3</div>
+        
+        <div class="canvas-container-box">
+            <canvas id="studioMasterCanvas"></canvas>
+        </div>
+
+        <div class="camera-overlay-pane">
+            <video id="deviceStreamViewport" autoplay playsinline></video>
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById("studioMasterCanvas");
+        const ctx = canvas.getContext("2d");
+        const video = document.getElementById("deviceStreamViewport");
+
+        // Strategic application internal structural parameters states matrices registers
+        let capturedRawPhotosArray = [];
+        let canvasStickerElementsArray = [];
+        let selectedActiveStickerNode = null;
+        
+        let currentActiveLayoutCount = 2;
+        let currentActiveLayoutMode = "vertical-pair";
+        let currentActiveFilterKey = "original";
+        let currentFilterIntensityValue = 100;
+
+        let isDraggingElement = false;
+        let dragOffsetCoordX = 0, dragOffsetCoordY = 0;
+
+        // Structured cryptographic filter profiles dictionary lookup definitions mappings
+        const filterLookupMatrix = {
+            original: () => "none",
+            bw: (int) => `grayscale(${int}%) contrast(${100 + int * 0.3}%)`,
+            vintage: (int) => `sepia(${int * 0.8}%) contrast(${100 + int * 0.2}%) brightness(${100 - int * 0.05}%)`,
+            warm: (int) => `brightness(${100 + int * 0.1}%) saturate(${100 + int * 0.6}%) sepia(${int * 0.15}%)`,
+            cool: (int) => `hue-rotate(${int * 1.9}deg) saturate(${100 + int * 0.4}%)`,
+            dramatic: (int) => `contrast(${100 + int * 0.8}%) brightness(${100 - int * 0.15}%) grayscale(${int * 0.2}%)`
+        };
+
+        // Initialize Native Client Camera Access Pipeline System Layer Call hooks
+        async function initializeHardwareCameraPipeline() {
+            try {
+                const mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+                    audio: false
+                });
+                video.srcObject = mediaStream;
+            } catch (error) {
+                console.warn("Camera hardware access denied: ", error);
+            }
+        }
+
+        // Action Trigger Multi-Shot Countdown Timer Sequence Processing Mechanics
+        document.getElementById("snapTriggerBtn").addEventListener("click", () => {
+            if (capturedRawPhotosArray.length >= currentActiveLayoutCount) {
+                alert("The current layout grid matrix slots are completely full. Clear elements to continue.");
+                return;
+            }
+            
+            const countDisplay = document.getElementById("timerCountLabel");
+            let countStepValue = 3;
+            countDisplay.innerText = countStepValue;
+            countDisplay.style.display = "block";
+
+            const timerIntervalNode = setInterval(() => {
+                countStepValue--;
+                if (countStepValue <= 0) {
+                    clearInterval(timerIntervalNode);
+                    countDisplay.style.display = "none";
+                    executePhotoCaptureSlice();
+                } else {
+                    countDisplay.innerText = countStepValue;
+                }
+            }, 800);
+        });
+
+        // Frame Capture Extraction slice pipeline implementation operations
+        function executePhotoCaptureSlice() {
+            const bufferCanvas = document.createElement("canvas");
+            bufferCanvas.width = video.videoWidth || 640;
+            bufferCanvas.height = video.videoHeight || 480;
+            const bctx = bufferCanvas.getContext("2d");
+            
+            // Mirror translation mechanics tracking
+            bctx.translate(bufferCanvas.width, 0);
+            bctx.scale(-1, 1);
+            bctx.drawImage(video, 0, 0, bufferCanvas.width, bufferCanvas.height);
+            
+            capturedRawPhotosArray.push(bufferCanvas.toDataURL("image/jpeg", 0.95));
+            syncInterfaceStateLayer();
+        }
+
+        // Local system files uploading input trigger events handlers definitions
+        document.getElementById("mediaUploadNode").addEventListener("change", (e) => {
+            const chosenFiles = Array.from(e.target.files);
+            chosenFiles.forEach(file => {
+                if (capturedRawPhotosArray.length >= currentActiveLayoutCount) return;
+                const fileReader = new FileReader();
+                fileReader.onload = (event) => {
+                    capturedRawPhotosArray.push(event.target.result);
+                    syncInterfaceStateLayer();
+                };
+                fileReader.readAsDataURL(file);
+            });
+        });
+
+        // Event listeners allocations binding UI selections onto layout updates
+        document.querySelectorAll(".grid-select .option-card").forEach(card => {
+            card.addEventListener("click", () => {
+                document.querySelectorAll(".grid-select .option-card").forEach(c => c.classList.remove("active"));
+                card.classList.add("active");
+                currentActiveLayoutCount = parseInt(card.dataset.layout);
+                currentActiveLayoutMode = card.dataset.mode;
+                syncInterfaceStateLayer();
+            });
+        });
+
+        document.querySelectorAll(".filter-select .option-card").forEach(card => {
+            card.addEventListener("click", () => {
+                document.querySelectorAll(".filter-select .option-card").forEach(c => c.classList.remove("active"));
+                card.classList.add("active");
+                currentActiveFilterKey = card.dataset.filter;
+                syncInterfaceStateLayer();
+            });
+        });
+
+        document.getElementById("filterIntensitySlider").addEventListener("input", (e) => {
+            currentFilterIntensityValue = e.target.value;
+            syncInterfaceStateLayer();
+        });
+
+        document.getElementById("canvasTextCaptionField").addEventListener("input", () => {
+            syncInterfaceStateLayer();
+        });
+
+        // Sticker selection adding pipeline operational rules binding logic hooks
+        document.getElementById("vectorTrayAssetNode").addEventListener("click", (e) => {
+            if (e.target.tagName !== "SPAN") return;
+            canvasStickerElementsArray.push({
+                char: e.target.innerText,
+                x: canvas.width / 2,
+                y: canvas.height / 3,
+                size: 75,
+                rotationMatrixAngle: 0
+            });
+            selectedActiveStickerNode = canvasStickerElementsArray[canvasStickerElementsArray.length - 1];
+            syncInterfaceStateLayer();
+        });
+
+        document.getElementById("rotateElementBtn").addEventListener("click", () => {
+            if (!selectedActiveStickerNode) return;
+            selectedActiveStickerNode.rotationMatrixAngle += Math.PI / 6; // 30-degree step increment transformations angles register
+            syncInterfaceStateLayer();
+        });
+
+        document.getElementById("deleteElementBtn").addEventListener("click", () => {
+            if (selectedActiveStickerNode) {
+                const matchIndex = canvasStickerElementsArray.indexOf(selectedActiveStickerNode);
+                if (matchIndex > -1) canvasStickerElementsArray.splice(matchIndex, 1);
+                selectedActiveStickerNode = null;
+            } else {
+                capturedRawPhotosArray = [];
+            }
+            syncInterfaceStateLayer();
+        });
+
+        // Coordinates calculations translation logic normalization framework matrices helper mapping mappings
+        function translateInteractionCoordinates(e) {
+            const surfaceRect = canvas.getBoundingClientRect();
+            const alternatePointerX = e.touches ? e.touches[0].clientX : e.clientX;
+            const alternatePointerY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: ((alternatePointerX - surfaceRect.left) / surfaceRect.width) * canvas.width,
+                y: ((alternatePointerY - surfaceRect.top) / surfaceRect.height) * canvas.height
+            };
+        }
+
+        canvas.addEventListener("mousedown", (e) => {
+            const points = translateInteractionCoordinates(e);
+            selectedActiveStickerNode = [...canvasStickerElementsArray].reverse().find(node => {
+                const hitBoundaryRadius = node.size * 0.75;
+                return Math.abs(points.x - node.x) < hitBoundaryRadius && Math.abs(points.y - node.y) < hitBoundaryRadius;
+            });
+
+            if (selectedActiveStickerNode) {
+                isDraggingElement = true;
+                dragOffsetCoordX = points.x - selectedActiveStickerNode.x;
+                dragOffsetCoordY = points.y - selectedActiveStickerNode.y;
+            }
+            syncInterfaceStateLayer();
+        });
+
+        canvas.addEventListener("mousemove", (e) => {
+            if (!isDraggingElement || !selectedActiveStickerNode) return;
+            const points = translateInteractionCoordinates(e);
+            selectedActiveStickerNode.x = points.x - dragOffsetCoordX;
+            selectedActiveStickerNode.y = points.y - dragOffsetCoordY;
+            syncInterfaceStateLayer();
+        });
+
+        window.addEventListener("mouseup", () => { isDraggingElement = false; });
+        
+        // Touch events wrappers mapping parameters updates
+        canvas.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent("mousedown", { clientX: touch.clientX, clientY: touch.clientY });
+            canvas.dispatchEvent(mouseEvent);
+        }, { passive: false });
+
+        canvas.addEventListener("touchmove", (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent("mousemove", { clientX: touch.clientX, clientY: touch.clientY });
+            canvas.dispatchEvent(mouseEvent);
+        }, { passive: false });
+
+        canvas.addEventListener("touchend", () => { isDraggingElement = false; });
+
+        // Wheel interactions resizing scales factors parameters allocations operations
+        canvas.addEventListener("wheel", (e) => {
+            if (!selectedActiveStickerNode) return;
+            e.preventDefault();
+            selectedActiveStickerNode.size += e.deltaY < 0 ? 6 : -6;
+            selectedActiveStickerNode.size = Math.max(30, Math.min(300, selectedActiveStickerNode.size));
+            syncInterfaceStateLayer();
+        }, { passive: false });
+
+        // Core Render Engine Matrix: Constructs layouts, filters images and draws sticker overlays cleanly
+        function syncInterfaceStateLayer() {
+            // Update structural configuration metrics panels tracking lists elements
+            const queueContainer = document.getElementById("thumbsQueueWrapper");
+            queueContainer.innerHTML = "";
+            capturedRawPhotosArray.forEach((imgSrc, idx) => {
+                const containerNode = document.createElement("div");
+                containerNode.className = "thumb-box";
+                const elementImg = document.createElement("img");
+                elementImg.src = imgSrc;
+                const delIndicator = document.createElement("div");
+                delIndicator.className = "del-node";
+                delIndicator.innerText = "×";
+                delIndicator.onclick = (e) => {
+                    e.stopPropagation();
+                    capturedRawPhotosArray.splice(idx, 1);
+                    syncInterfaceStateLayer();
+                };
+                containerNode.appendChild(elementImg);
+                containerNode.appendChild(delIndicator);
+                queueContainer.appendChild(containerNode);
+            });
+
+            // Re-render master composition elements onto primary canvas
+            canvas.width = 800;
+            canvas.height = 1050;
+            
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const gridMargin = 35;
+            const drawableWidth = canvas.width - (gridMargin * 2);
+            const drawableHeight = canvas.height - (gridMargin * 2) - 110;
+
+            let coordinateBoxesMap = [];
+
+            // Layout mapping definitions geometry tracking parameters logic blocks
+            if (currentActiveLayoutMode === "vertical-pair") {
+                const stepH = drawableHeight / 2 - 15;
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin, w: drawableWidth, h: stepH });
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin + stepH + 30, w: drawableWidth, h: stepH });
+            } else if (currentActiveLayoutMode === "strip-trio") {
+                const stepH = drawableHeight / 3 - 16;
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin, w: drawableWidth, h: stepH });
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin + stepH + 24, w: drawableWidth, h: stepH });
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin + (stepH * 2) + 48, w: drawableWidth, h: stepH });
+            } else if (currentActiveLayoutMode === "classic-quad") {
+                const stepW = drawableWidth / 2 - 15;
+                const stepH = drawableHeight / 2 - 15;
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin, w: stepW, h: stepH });
+                coordinateBoxesMap.push({ x: gridMargin + stepW + 30, y: gridMargin, w: stepW, h: stepH });
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin + stepH + 30, w: stepW, h: stepH });
+                coordinateBoxesMap.push({ x: gridMargin + stepW + 30, y: gridMargin + stepH + 30, w: stepW, h: stepH });
+            } else if (currentActiveLayoutMode === "cinema-mix") {
+                const topRowH = drawableHeight * 0.45;
+                const innerBoxW = drawableWidth / 2 - 12;
+                const innerBoxH = drawableHeight * 0.25 - 12;
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin, w: drawableWidth, h: topRowH });
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin + topRowH + 18, w: innerBoxW, h: innerBoxH });
+                coordinateBoxesMap.push({ x: gridMargin + innerBoxW + 24, y: gridMargin + topRowH + 18, w: innerBoxW, h: innerBoxH });
+                coordinateBoxesMap.push({ x: gridMargin, y: gridMargin + topRowH + innerBoxH + 36, w: innerBoxW, h: innerBoxH });
+                coordinateBoxesMap.push({ x: gridMargin + innerBoxW + 24, y: gridMargin + topRowH + innerBoxH + 36, w: innerBoxW, h: innerBoxH });
+            } else if (currentActiveLayoutMode === "studio-six") {
+                const stepW = drawableWidth / 2 - 15;
+                const stepH = drawableHeight / 3 - 20;
+                for (let r = 0; r < 3; r++) {
+                    for (let c = 0; c < 2; c++) {
+                        coordinateBoxesMap.push({ x: gridMargin + c * (stepW + 30), y: gridMargin + r * (stepH + 30), w: stepW, h: stepH });
+                    }
+                }
+            }
+
+            // Draw captured photo assets into position mapping frameworks
+            coordinateBoxesMap.forEach((box, index) => {
+                if (!capturedRawPhotosArray[index]) {
+                    // Draw clean placeholder grid slots if image data elements aren't present
+                    ctx.fillStyle = "#1b1021";
+                    ctx.fillRect(box.x, box.y, box.w, box.h);
+                    ctx.strokeStyle = "rgba(255,255,255,0.1)";
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(box.x, box.y, box.w, box.h);
+                    return;
+                }
+
+                const assetImageNode = new Image();
+                assetImageNode.src = capturedRawPhotosArray[index];
+                
+                // Keep image draws isolated within structural bounds layers to guarantee safety execution boundaries metrics
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(box.x, box.y, box.w, box.h);
+                ctx.clip();
+
+                // Compute aspect cover center transformations rules scaling configurations targets structures
+                const naturalRatio = assetImageNode.width / assetImageNode.height;
+                const boundaryBoxRatio = box.w / box.h;
+                let sX, sY, sW, sH;
+
+                if (naturalRatio > boundaryBoxRatio) {
+                    sH = assetImageNode.height;
+                    sW = assetImageNode.height * boundaryBoxRatio;
+                    sX = (assetImageNode.width - sW) / 2;
+                    sY = 0;
+                } else {
+                    sW = assetImageNode.width;
+                    sH = assetImageNode.width / boundaryBoxRatio;
+                    sX = 0;
+                    sY = (assetImageNode.height - sH) / 2;
+                }
+
+                // Dynamic non-destructive filters integration layer parsing calculations pipelines entries updates rules parameters structures allocations
+                ctx.filter = filterLookupMatrix[currentActiveFilterKey](currentFilterIntensityValue);
+                ctx.drawImage(assetImageNode, sX, sY, sW, sH, box.x, box.y, box.w, box.h);
+                ctx.restore();
+            });
+
+            // Draw decorative active user graphical vector layer elements arrays blocks entries mapping items nodes updates rules properties parameters allocations structures positions values controls strings fields configurations keys lists boundaries layers paths frameworks transformations matrix nodes
+            canvasStickerElementsArray.forEach(el => {
+                ctx.save();
+                ctx.translate(el.x, el.y);
+                ctx.rotate(el.rotationMatrixAngle);
+                ctx.font = `${el.size}px Arial`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+
+                if (el === selectedActiveStickerNode) {
+                    ctx.strokeStyle = "rgba(255, 47, 146, 0.7)";
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(-el.size / 1.5, -el.size / 1.5, el.size * 1.33, el.size * 1.33);
+                }
+
+                ctx.fillText(el.char, 0, 0);
+                ctx.restore();
+            });
+
+            // Real-Time Typography Board Text Fields Section render operations blocks
+            const textValueString = document.getElementById("canvasTextCaptionField").value;
+            if (textValueString) {
+                ctx.save();
+                ctx.fillStyle = "#1a0822";
+                ctx.font = "34px 'Pacifico', cursive";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(textValueString, canvas.width / 2, canvas.height - 60);
+                ctx.restore();
+            }
+        }
+
+        // Export Download File Processing Operations Method
+        document.getElementById("downloadExportNode").addEventListener("click", () => {
+            const preservedSelectionStateNode = selectedActiveStickerNode;
+            selectedActiveStickerNode = null;
+            syncInterfaceStateLayer();
+
+            const dropDownFormatSelection = document.getElementById("exportFormatNode").value;
+            const fileExtensionString = dropDownFormatSelection === "image/jpeg" ? "jpg" : "png";
+
+            const virtualAnchorNode = document.createElement("a");
+            virtualAnchorNode.download = `say-cheese-studio-export.${fileExtensionString}`;
+            virtualAnchorNode.href = canvas.toDataURL(dropDownFormatSelection, 0.98);
+            virtualAnchorNode.click();
+
+            selectedActiveStickerNode = preservedSelectionStateNode;
+            syncInterfaceStateLayer();
+        });
+
+        // Application Lifecycles Entry point execution vectors allocation routines pipelines hooks setups
+        initializeHardwareCameraPipeline();
+        // Fire delay timeout structural frame initialization sequence parameters mapping values layouts rules bindings routines
+        setTimeout(() => { syncInterfaceStateLayer(); }, 600);
+    </script>
+</body>
+</html>
